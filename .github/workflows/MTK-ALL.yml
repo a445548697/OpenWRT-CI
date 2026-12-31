@@ -35,13 +35,9 @@ jobs:
       fail-fast: false
       #max-parallel: 3
       matrix:
-        include:
-          - CONFIG: S20P237
-            SOURCE: padavanonly/immortalwrt-mt798x-6.6
-            BRANCH: openwrt-24.10-6.6
-          - CONFIG: UAX3000E
-            SOURCE: padavanonly/immortalwrt-mt798x-6.6
-            BRANCH: openwrt-24.10-6.6
+        CONFIG: [MEDIATEK-WIFI-YES]
+        SOURCE: [VIKINGYFY/immortalwrt]
+        BRANCH: [owrt]
 
     #调用公用编译核心WRT-CORE.yml
     uses: ./.github/workflows/WRT-CORE.yml
