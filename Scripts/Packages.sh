@@ -55,7 +55,14 @@ UPDATE_PACKAGE "kucat" "sirpdboy/luci-theme-kucat" "master"
 UPDATE_PACKAGE "kucat-config" "sirpdboy/luci-app-kucat-config" "master"
 UPDATE_PACKAGE "shadcn" "eamonxg/luci-theme-shadcn" "main"
 UPDATE_PACKAGE "vantage" "anothaDev/luci-theme-vantage" "main"
-UPDATE_PACKAGE "maofan" "huladabang/luci-theme-maofan" "main" "pkg"
+# maofan: 不能用 pkg 模式 —— luci-theme-maofan 包与仓库名同名，UPDATE_PACKAGE
+# 会把它 cp 进尚未删除的同名仓库目录再 rm -rf，导致主题包丢失、luci-light 依赖失败
+rm -rf ./package/maofan-src
+git clone --depth=1 --single-branch --branch main "https://github.com/huladabang/luci-theme-maofan.git" ./package/maofan-src
+for MAOFAN_PKG_DIR in ./package/maofan-src/packages/*/; do
+	cp -rf "$MAOFAN_PKG_DIR" ./package/
+done
+rm -rf ./package/maofan-src
 
 UPDATE_PACKAGE "momo" "nikkinikki-org/OpenWrt-momo" "main"
 UPDATE_PACKAGE "nikki" "nikkinikki-org/OpenWrt-nikki" "main"
