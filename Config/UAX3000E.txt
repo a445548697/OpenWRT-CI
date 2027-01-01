@@ -1,7 +1,40 @@
-#设备列表
+#STANDALONE
+# 设备平台
 CONFIG_TARGET_mediatek=y
 CONFIG_TARGET_mediatek_filogic=y
-CONFIG_TARGET_mediatek_filogic_DEVICE_umi_uax3000e=y
-#homeproxy/sing-box 在 24.10 源（Go 1.23）下无法编译，禁用
+# 设备列表（UMI UAX3000E，MT7981B/eMMC）
+CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_umi_uax3000e=y
+# 基础参数
+CONFIG_CCACHE=y
+CONFIG_TARGET_ROOTFS_SQUASHFS=y
+# 中文与基础工具
+CONFIG_PACKAGE_luci-i18n-base-zh-cn=y
+CONFIG_PACKAGE_luci-compat=y
+CONFIG_PACKAGE_luci-lib-ipkg=y
+CONFIG_PACKAGE_curl=y
+CONFIG_PACKAGE_htop=y
+CONFIG_PACKAGE_iperf3=y
+CONFIG_PACKAGE_openssh-sftp-server=y
+CONFIG_PACKAGE_kmod-fuse=y
+CONFIG_PACKAGE_kmod-tun=y
+CONFIG_PACKAGE_kmod-fs-btrfs=y
+CONFIG_PACKAGE_kmod-nft-tproxy=y
+CONFIG_PACKAGE_kmod-inet-diag=y
+CONFIG_PACKAGE_kmod-netlink-diag=y
+CONFIG_PACKAGE_block-mount=y
+# 精简
+CONFIG_PACKAGE_luci-app-attendedsysupgrade=n
+# homeproxy/sing-box 在 24.10 源（Go 1.23）下无法编译，禁用
 # CONFIG_PACKAGE_luci-app-homeproxy is not set
 # CONFIG_PACKAGE_sing-box is not set
+# MaoFan 主题
+CONFIG_PACKAGE_luci-theme-maofan=y
+CONFIG_PACKAGE_luci-app-maofan=y
+CONFIG_PACKAGE_maofan-data=y
+CONFIG_PACKAGE_maofan-stun=y
+# Docker（immortalwrt 24.10 源包名 docker/dockerd，版本 27.3.1）
+CONFIG_PACKAGE_docker=y
+CONFIG_PACKAGE_dockerd=y
+CONFIG_PACKAGE_docker-compose=y
+CONFIG_PACKAGE_luci-app-dockerman=y
+CONFIG_PACKAGE_luci-i18n-dockerman-zh-cn=y

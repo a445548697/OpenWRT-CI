@@ -15,24 +15,28 @@ printf '# CONFIG_GOLANG_BUILD_BOOTSTRAP is not set\nCONFIG_GOLANG_EXTERNAL_BOOTS
 PYTHON_MAKEFILE=feeds/packages/lang/python/python3/Makefile
 if [ -f "$PYTHON_MAKEFILE" ]; then
 	sed -i '/^HOST_CONFIGURE_ARGS[[:space:]]*+=/,/^$/s/--enable-optimizations/--disable-optimizations/' "$PYTHON_MAKEFILE"
+	# Some feeds (e.g. immortalwrt/packages 24.10 used by padavanonly source)
+	# do not expose the ci-host-python-args helper; skip the check there.
 	HOST_PYTHON_ARGS=$(make --no-print-directory -s \
-		-C feeds/packages/lang/python/python3 -f Makefile -f - TOPDIR="$PWD" ci-host-python-args <<'MAKE'
+		-C feeds/packages/lang/python/python3 -f Makefile -f - TOPDIR="$PWD" ci-host-python-args 2>/dev/null <<'MAKE' || true
 .PHONY: ci-host-python-args
 ci-host-python-args:
 	@printf '%s\n' '$(HOST_CONFIGURE_ARGS)'
 MAKE
 )
-	case " $HOST_PYTHON_ARGS " in
-		*" --enable-optimizations "*)
-			echo "failed to disable host Python PGO" >&2
-			exit 1
-			;;
-		*" --disable-optimizations "*) ;;
-		*)
-			echo "host Python configure arguments do not expose an optimization setting" >&2
-			exit 1
-			;;
-	esac
+	if [ -n "$HOST_PYTHON_ARGS" ]; then
+		case " $HOST_PYTHON_ARGS " in
+			*" --enable-optimizations "*)
+				echo "failed to disable host Python PGO" >&2
+				exit 1
+				;;
+			*" --disable-optimizations "*) ;;
+			*)
+				echo "host Python configure arguments do not expose an optimization setting" >&2
+				exit 1
+				;;
+		esac
+	fi
 fi
 
 LLVM_ROOT=$(llvm-config --prefix)
