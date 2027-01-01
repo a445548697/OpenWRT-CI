@@ -2,6 +2,7 @@
 
 > 本仓库 fork 自 [VIKINGYFY/OpenWRT-CI](https://github.com/VIKINGYFY/OpenWRT-CI)，**仅用于给自己手上的几台设备云编译自用固件**，不是通用发行版。
 > 感谢 VIKINGYFY 大佬以及所有上游源码、插件作者的无私分享。刷机有风险，自用为主，不提供任何商业支持。
+> 最近更新：2027-01-01
 
 ---
 
@@ -105,3 +106,9 @@
 | `Config/` | 各机型编译配置（`GENERAL.txt` 通用包 + 设备配置；`#STANDALONE` 开头的不合并 GENERAL） |
 | `Scripts/` | 自定义脚本（`Packages.sh` 拉取第三方包、`Settings.sh` 改默认主题/IP/主机名等） |
 | `assets/` | 刷机/首次安装用到的补丁与脚本 |
+
+## 六、更新记录
+
+| 日期 | 更新内容 |
+|---|---|
+| 2027-01-01 | 新增闭源目标 `MTK-UAX3000E`（padavanonly 24.10-6.6，MTK 闭源无线驱动）；新增闭源目标 `MTK-S20P237`（padavanonly 24.10-6.6，S20P）；重写 README（开源/闭源分开、插件清单、上游源码致谢）；`prepare-build-host.sh` 兼容 uutils coreutils 与无 `ci-host-python-args` 的 feed；AGS21 正式固件编译成功并发布 |
