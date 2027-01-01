@@ -11,6 +11,17 @@ if [ -f "$PREREQ_BUILD" ] && grep -q "install --version | grep GNU" "$PREREQ_BUI
 	sed -i "s/install --version | grep GNU/install --version | grep 'GNU\\\\|uutils'/" "$PREREQ_BUILD"
 fi
 
+# Sources carrying MTK's out-of-tree mtk_hnat driver (padavanonly 24.10-6.6)
+# require CONFIG_NET_MEDIATEK_HNAT in the kernel config, otherwise the patched
+# mtk_eth_soc.c fails with undeclared HNAT symbols. Enable it as a module
+# (matching the vendor firmware where mtkhnat.ko is a module).
+HNAT_DIR=target/linux/mediatek/files-6.6/drivers/net/ethernet/mediatek/mtk_hnat
+HNAT_CFG=target/linux/mediatek/filogic/config-6.6
+if [ -d "$HNAT_DIR" ] && [ -f "$HNAT_CFG" ] && ! grep -q '^CONFIG_NET_MEDIATEK_HNAT' "$HNAT_CFG"; then
+	echo 'CONFIG_NET_MEDIATEK_HNAT=m' >> "$HNAT_CFG"
+	echo "Enabled CONFIG_NET_MEDIATEK_HNAT=m in $HNAT_CFG"
+fi
+
 GO_ROOT=$(go env GOROOT)
 test -x "$GO_ROOT/bin/go"
 
