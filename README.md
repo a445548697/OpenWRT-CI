@@ -113,4 +113,5 @@
 |---|---|
 | 2027-01-01 | AGS21 正式固件编译成功并发布（dailook/immortalwrt-24.10 @ 24.10.7，maofan 主题 + Docker） |
 | 2027-01-01 | UAX3000E 闭源固件编译成功并发布（padavanonly/immortalwrt-mt798x-6.6，MTK 闭源无线驱动，maofan 主题） |
+| 2027-01-01 | S20P237 闭源固件编译成功并发布（padavanonly/immortalwrt-mt798x-6.6，MTK 闭源无线驱动，maofan 主题） |
 | 2027-01-01 | 重写 README（开源/闭源分开、插件清单、上游源码致谢）；`prepare-build-host.sh` 兼容 uutils coreutils 与无 `ci-host-python-args` 的 feed；新增 `Upstream-Check.yml`（每天检查上游源码/配置更新，有变化才触发编译） |
