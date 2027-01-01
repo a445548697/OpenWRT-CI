@@ -3,7 +3,7 @@
 CONFIG_TARGET_mediatek=y
 CONFIG_TARGET_mediatek_filogic=y
 # 设备列表（Super Gateway S20P，MT7986A/eMMC）
-CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_supergateway_s20p=y
+CONFIG_TARGET_mediatek_filogic_DEVICE_supergateway_s20p=y
 # 基础参数
 CONFIG_CCACHE=y
 CONFIG_TARGET_ROOTFS_SQUASHFS=y

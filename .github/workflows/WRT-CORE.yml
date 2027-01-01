@@ -203,6 +203,15 @@ jobs:
             exit 1
           fi
 
+          # 校验设备确实被选中（不同源码设备符号格式不同：CONFIG_TARGET_DEVICE_... 或 CONFIG_TARGET_<t>_<s>_DEVICE_...）
+          WRT_DEVICE=$(grep -m 1 -oP '.*DEVICE_\K[^=]+(?=\=y)' "$GITHUB_WORKSPACE/Config/$WRT_CONFIG.txt" || true)
+          if [ -n "$WRT_DEVICE" ] && ! grep -Eq "^CONFIG_TARGET_.*DEVICE_${WRT_DEVICE}=y$" .config; then
+            echo "::error::make defconfig 未选中设备 $WRT_DEVICE（配置里的设备符号在本源码无效）"
+            grep -E '^CONFIG_TARGET_.*DEVICE_.*=y$' .config || true
+            exit 1
+          fi
+          [ -n "$WRT_DEVICE" ] && echo "设备校验通过: $WRT_DEVICE"
+
       - name: Download Packages
         if: ${{ !inputs.WRT_TEST }}
         run: |
