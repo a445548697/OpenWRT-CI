@@ -184,6 +184,9 @@ jobs:
 
           if [[ "${WRT_CONFIG,,}" == *"test"* ]]; then
             cat "$GITHUB_WORKSPACE/Config/$WRT_CONFIG.txt" >> .config
+          elif grep -qx '#STANDALONE' "$GITHUB_WORKSPACE/Config/$WRT_CONFIG.txt"; then
+            # 独立配置：不合并 GENERAL.txt（避免把不适配本源码的插件带进来）
+            grep -v '^#STANDALONE$' "$GITHUB_WORKSPACE/Config/$WRT_CONFIG.txt" >> .config
           else
             # 设备配置优先于通用默认值。
             ./scripts/kconfig.pl + "$GITHUB_WORKSPACE/Config/GENERAL.txt" "$GITHUB_WORKSPACE/Config/$WRT_CONFIG.txt" >> .config
