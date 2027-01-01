@@ -4,6 +4,13 @@
 
 set -euo pipefail
 
+# Ubuntu 26.04 runners ship uutils coreutils where `install --version` no longer
+# contains "GNU"; older sources (padavanonly 24.10-6.6) only accept GNU.
+PREREQ_BUILD=include/prereq-build.mk
+if [ -f "$PREREQ_BUILD" ] && grep -q "install --version | grep GNU" "$PREREQ_BUILD"; then
+	sed -i "s/install --version | grep GNU/install --version | grep 'GNU\\\\|uutils'/" "$PREREQ_BUILD"
+fi
+
 GO_ROOT=$(go env GOROOT)
 test -x "$GO_ROOT/bin/go"
 
