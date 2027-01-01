@@ -18,9 +18,10 @@
 
 | 固件 / 工作流 | 机型 | 上游源码 | 分支 | 默认主题 | 触发方式 |
 |---|---|---|---|---|---|
+| S20P 闭源版（`MTK-S20P237.yml`） | Super Gateway S20P（MT7986A / eMMC） | [padavanonly/immortalwrt-mt798x-6.6](https://github.com/padavanonly/immortalwrt-mt798x-6.6) | `openwrt-24.10-6.6` | maofan | 仅手动 |
 | UAX3000E（`MTK-UAX3000E.yml`） | UMI UAX3000E（MT7981B / eMMC） | [padavanonly/immortalwrt-mt798x-6.6](https://github.com/padavanonly/immortalwrt-mt798x-6.6) | `openwrt-24.10-6.6` | maofan | 仅手动 |
 
-> UAX3000E 用的源码仓库本身公开，但无线部分用的是**联发科原厂闭源驱动** `kmod-mt_wifi`（7.6.6.1）以及 `mtwifi-cfg`、`eqos-mtk`、`turboacc-mtk`、`mtkhqos` 等 MTK SDK 组件，不是开源 mac80211 驱动，所以单独归到闭源一栏。
+> 这两个源码仓库本身公开，但无线部分用的是**联发科原厂闭源驱动** `kmod-mt_wifi`（7.6.6.1）以及 `mtwifi-cfg`、`eqos-mtk`、`turboacc-mtk`、`mtkhqos` 等 MTK SDK 组件，不是开源 mac80211 驱动，所以单独归到闭源一栏。S20P 同时有开源版（`MTK-ALL.yml`，VIKINGYFY 源）和闭源版（`MTK-S20P237.yml`，padavanonly 源），按需选择。
 
 ### 3. fork 保留的上游通用工作流（非自用主力）
 
@@ -65,11 +66,11 @@
 | 加速/NAT | `fullconenat-sonic`、`kmod-cryptodev`、`kmod-tls` | FullCone NAT、加密/ TLS 卸载 |
 | 系统工具 | `autocore`、`cpufreq`、`coremark`、`dmesg`、`ip-full`、`openssh-keygen`、`openssl-util`、`xz-utils`、`blkid`、`lsblk`、`fdisk`、`cfdisk`、`gdisk`、`sfdisk`、`sgdisk`、`mmc-utils`、`nand-utils`、`luci-lib-base`、`luci-lua-runtime`、`luci-proto-relay`、`luci-base` | 状态监控、调频、跑分、磁盘工具、eMMC/NAND 工具等 |
 
-### 2.3 AGS21 / UAX3000E
+### 2.3 AGS21 / S20P 闭源版 / UAX3000E
 
-- 只包含 2.1 的共有部分（独立配置 `Config/AGS21.txt`、`Config/UAX3000E.txt`），不含 2.2 的通用扩展包，体积更精简。
+- 只包含 2.1 的共有部分（独立配置 `Config/AGS21.txt`、`Config/S20P237.txt`、`Config/UAX3000E.txt`），不含 2.2 的通用扩展包，体积更精简。
 - AGS21 用 dailook 源，包名为 `docker`/`dockerd`（Docker 27.x），`luci-app-dockerman 0.5.26`（旧版，顶级「Docker」菜单）。
-- UAX3000E 用 padavanonly 源，除共有部分外还会带入该源码的设备定义与 MTK 闭源无线相关组件（`kmod-mt_wifi`、`mtwifi-cfg`、`eqos-mtk`、`turboacc-mtk`、`mtkhqos` 等）。
+- S20P 闭源版与 UAX3000E 用 padavanonly 源，除共有部分外还会带入该源码的设备定义与 MTK 闭源无线相关组件（`kmod-mt_wifi`、`mtwifi-cfg`、`eqos-mtk`、`turboacc-mtk`、`mtkhqos` 等）。
 
 ---
 
@@ -92,7 +93,7 @@
 ## 四、怎么用
 
 - **自动编译**：每天 `Auto-Clean` 完成后自动触发 `MTK-ALL`（S20P）等上游工作流。
-- **手动编译**：Actions → 选 `MTK-AGS21` 或 `MTK-UAX3000E` → Run workflow（可填 `PACKAGE` 临时加减插件，`TEST=true` 只出配置文件不编固件）。
+- **手动编译**：Actions → 选 `MTK-AGS21`、`MTK-S20P237` 或 `MTK-UAX3000E` → Run workflow（可填 `PACKAGE` 临时加减插件，`TEST=true` 只出配置文件不编固件）。
 - **产物**：在 Releases，标签格式为 `配置名-源码-分支-日期`。
 - **刷机**：都是 eMMC 的 `sysupgrade-tar` 镜像（`kernel` + `rootfs` 两个分区），Web 后台或 `sysupgrade` 直接刷；UAX3000E 与第三方同 board 的 `umi_uax3000e` 固件可互相升级。
 
@@ -100,7 +101,7 @@
 
 | 目录 | 说明 |
 |---|---|
-| `.github/workflows/` | CI 工作流（`MTK-ALL`、`MTK-AGS21`、`MTK-UAX3000E` 等） |
+| `.github/workflows/` | CI 工作流（`MTK-ALL`、`MTK-AGS21`、`MTK-S20P237`、`MTK-UAX3000E` 等） |
 | `Config/` | 各机型编译配置（`GENERAL.txt` 通用包 + 设备配置；`#STANDALONE` 开头的不合并 GENERAL） |
 | `Scripts/` | 自定义脚本（`Packages.sh` 拉取第三方包、`Settings.sh` 改默认主题/IP/主机名等） |
 | `assets/` | 刷机/首次安装用到的补丁与脚本 |
