@@ -93,7 +93,7 @@
 
 ## 四、怎么用
 
-- **自动编译**：每天 `Auto-Clean` 完成后自动触发 `MTK-ALL`（S20P）等上游工作流。
+- **自动编译**：每天 `Auto-Clean` 完成后自动触发 `MTK-ALL`（S20P）等上游工作流；`Upstream-Check` 每天 12:30 检查 AGS21 / S20P237 / UAX3000E 的上游源码与配置是否有新提交，有更新才自动触发对应编译，无更新跳过。
 - **手动编译**：Actions → 选 `MTK-AGS21`、`MTK-S20P237` 或 `MTK-UAX3000E` → Run workflow（可填 `PACKAGE` 临时加减插件，`TEST=true` 只出配置文件不编固件）。
 - **产物**：在 Releases，标签格式为 `配置名-源码-分支-日期`。
 - **刷机**：都是 eMMC 的 `sysupgrade-tar` 镜像（`kernel` + `rootfs` 两个分区），Web 后台或 `sysupgrade` 直接刷；UAX3000E 与第三方同 board 的 `umi_uax3000e` 固件可互相升级。
@@ -111,4 +111,5 @@
 
 | 日期 | 更新内容 |
 |---|---|
+| 2027-01-01 | 新增 `Upstream-Check.yml`：每天检查上游源码/配置更新，有变化才自动触发 AGS21、S20P237、UAX3000E 编译 |
 | 2027-01-01 | 新增闭源目标 `MTK-UAX3000E`（padavanonly 24.10-6.6，MTK 闭源无线驱动）；新增闭源目标 `MTK-S20P237`（padavanonly 24.10-6.6，S20P）；重写 README（开源/闭源分开、插件清单、上游源码致谢）；`prepare-build-host.sh` 兼容 uutils coreutils 与无 `ci-host-python-args` 的 feed；AGS21 正式固件编译成功并发布 |
